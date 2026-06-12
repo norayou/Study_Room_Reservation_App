@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside class="admin-sidebar" th:fragment="sidebar(activeNav)">
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-inner">
+            <div class="sidebar-logo">
+                <span th:replace="~{admin/icons :: i-book}"></span>
+            </div>
+            <div>
+                <h1>自习室管理后台</h1>
+                <p>Study Room Admin</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a th:href="@{/admin}" class="nav-link" th:classappend="${activeNav == 'dashboard'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-dashboard}"></span>概览
+        </a>
+        <a th:href="@{/admin/rooms}" class="nav-link" th:classappend="${activeNav == 'rooms'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-book}"></span>自习室
+        </a>
+        <a th:href="@{/admin/orders}" class="nav-link" th:classappend="${activeNav == 'orders'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-calendar}"></span>预约订单
+        </a>
+        <a th:href="@{/admin/users}" class="nav-link" th:classappend="${activeNav == 'users'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-users}"></span>用户
+        </a>
+        <a th:href="@{/admin/messages}" class="nav-link" th:classappend="${activeNav == 'messages'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-mail}"></span>消息
+        </a>
+        <a th:href="@{/admin/violations}" class="nav-link" th:classappend="${activeNav == 'violations'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-alert}"></span>违规记录
+        </a>
+        <a th:href="@{/admin/content/help}" class="nav-link" th:classappend="${activeNav == 'content-help'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-book}"></span>帮助中心
+        </a>
+        <a th:href="@{/admin/content/rules}" class="nav-link" th:classappend="${activeNav == 'content-rules'} ? ' active' : ''">
+            <span th:replace="~{admin/icons :: i-book}"></span>预约规则
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <p class="sidebar-note">
+            <span th:replace="~{admin/icons :: i-phone}"></span>
+            用户端为 Android App
+        </p>
+        <a th:href="@{/admin/logout}" class="nav-link logout">
+            <span th:replace="~{admin/icons :: i-logout}"></span>退出登录
+        </a>
+    </div>
+    <div class="sidebar-resize-handle" title="拖动调整侧栏宽度" aria-hidden="true"></div>
+</aside>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/admin/js/admin.js(v=2)}"></script>
+</th:block>
+</body>
+</html>

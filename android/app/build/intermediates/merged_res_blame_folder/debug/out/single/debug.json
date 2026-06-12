@@ -1,0 +1,830 @@
+[
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_trending_up.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_trending_up.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_progress_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_progress_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_message_icon_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_message_icon_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_menu_icon_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_menu_icon_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_timer_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_timer_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_mail.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_mail.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_calendar.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_calendar.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_volume_x_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_volume_x_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_tag_purple.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_tag_purple.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_book_open_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_book_open_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_book_open.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_book_open.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_study_room_list.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_study_room_list.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_menu_item_ripple.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_menu_item_ripple.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_switch_thumb.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_switch_thumb.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_number_badge.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_number_badge.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_login.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_switch_track_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_switch_track_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_check_white_stroke.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_check_white_stroke.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_page_warm.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_page_warm.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_alert_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_alert_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_room_list_card.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_room_list_card.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/anim_slide_out_left.xml.flat",
+        "source": "com.studyroom.app-main-36:/anim/slide_out_left.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_avatar_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_avatar_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_seat_available.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_seat_available.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_volume_x_filter.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_volume_x_filter.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_orange_light.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_orange_light.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_book_closed_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_book_closed_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_map_pin_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_map_pin_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_lock_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_lock_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_orders_tab_active.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_orders_tab_active.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_green_light.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_green_light.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_star_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_star_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_dialog_message_detail.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/dialog_message_detail.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_lock.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_lock.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_stat_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_stat_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_switch_track_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_switch_track_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_stat_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_stat_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_book_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_book_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_globe_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_globe_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_volume_x_green_16.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_volume_x_green_16.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_dialog_clear_cache.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/dialog_clear_cache.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_rules.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_rules.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_plug_filter.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_plug_filter.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_globe_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_globe_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.studyroom.app-main-36:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_help_contact.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_help_contact.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_settings_toggle.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_settings_toggle.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_door_open_filter.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_door_open_filter.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_fragment_messages.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/fragment_messages.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_yellow.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_yellow.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_include_study_room_filter_panel.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/include_study_room_filter_panel.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_check_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_check_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_env_tag.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_env_tag.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_chevron_up.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_chevron_up.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_filter_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_filter_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_btn_primary.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_btn_primary.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_tip_card.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_tip_card.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_red_light.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_red_light.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_gradient_orange_header.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_gradient_orange_header.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_register.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_fragment_orders_tab.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/fragment_orders_tab.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_dialog_language.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/dialog_language.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_gradient_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_gradient_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_fragment_orders.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/fragment_orders.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_amber.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_amber.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_faq_category_badge.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_faq_category_badge.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_study_room_detail.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_study_room_detail.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_message_icon_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_message_icon_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_rule_header_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_rule_header_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_btn_clear_cache.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_btn_clear_cache.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_empty_circle_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_empty_circle_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_order.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_order.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_profile_stat.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_profile_stat.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/color_text_link_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/color/text_link_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_switch_track_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_switch_track_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_filter_panel.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_filter_panel.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_fragment_profile.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/fragment_profile.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_language_chip.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_language_chip.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_green_info_box.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_green_info_box.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_violation.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_violation.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_dialog_logout.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/dialog_logout.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_order_tab.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_order_tab.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_map_pin_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_map_pin_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_quick_action.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_quick_action.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_tag_orange_detail.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_tag_orange_detail.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_progress_violation.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_progress_violation.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_orders_tab_container.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_orders_tab_container.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_volume2_filter.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_volume2_filter.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_plug_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_plug_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_rule_header_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_rule_header_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_rule_header_red.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_rule_header_red.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_clock_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_clock_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_check_circle_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_check_circle_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_bell_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_bell_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_user_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_user_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/color_bottom_nav_color.xml.flat",
+        "source": "com.studyroom.app-main-36:/color/bottom_nav_color.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_ongoing_reminder.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_ongoing_reminder.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_calendar_orange_16.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_calendar_orange_16.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_logout_dialog_icon.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_logout_dialog_icon.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_quick_action_ripple.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_quick_action_ripple.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_trending_up_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_trending_up_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_time_slot.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_time_slot.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_users_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_users_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_settings.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_chip_orange_normal.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_chip_orange_normal.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_calendar_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_calendar_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_room_section.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_room_section.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/anim_slide_in_left.xml.flat",
+        "source": "com.studyroom.app-main-36:/anim/slide_in_left.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_help_category.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_help_category.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_date_chip.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_date_chip.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_seat_selected.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_seat_selected.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_fragment_study_room_list.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/fragment_study_room_list.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_rule_header_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_rule_header_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_help.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_help.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_alert_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_alert_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_blue_light.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_blue_light.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_dialog_change_password_success.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/dialog_change_password_success.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_x_circle_red.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_x_circle_red.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_status_pill_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_status_pill_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_unread_badge.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_unread_badge.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_icon_box_purple_light.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_icon_box_purple_light.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_btn_disabled.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_btn_disabled.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/anim_slide_out_right.xml.flat",
+        "source": "com.studyroom.app-main-36:/anim/slide_out_right.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_smartphone_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_smartphone_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_logout_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_logout_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_profile_menu.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_profile_menu.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_stat_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_stat_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_violations.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_violations.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_star_filled_yellow.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_star_filled_yellow.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_room_card_ripple.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_room_card_ripple.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_help_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_help_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_home.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_help_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_help_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_seat_selection.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_seat_selection.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_pending_reminder.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_pending_reminder.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_detail_info_row.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_detail_info_row.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/anim_slide_in_right.xml.flat",
+        "source": "com.studyroom.app-main-36:/anim/slide_in_right.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_chip_orange_selected.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_chip_orange_selected.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_users_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_users_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_book_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_book_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_card_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_card_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_search_input.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_search_input.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_text_link_ripple.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_text_link_ripple.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_booking_info.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_booking_info.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_group_btn_active.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_group_btn_active.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_database_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_database_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_filter_btn_inactive.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_filter_btn_inactive.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_clock_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_clock_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_unread_dot.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_unread_dot.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_filter_btn_active.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_filter_btn_active.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_glass_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_glass_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_btn_secondary.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_btn_secondary.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_moon_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_moon_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_seat_unavailable.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_seat_unavailable.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_credit_bonus.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_credit_bonus.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_user.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_user.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_chevron_right.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_chevron_right.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_status_badge.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_status_badge.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_dialog_profile.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_dialog_profile.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_orange_info_box.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_orange_info_box.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_tip_amber_box.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_tip_amber_box.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_group_btn_inactive.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_group_btn_inactive.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_tag_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_tag_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_language_option.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_language_option.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_contact_card.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_contact_card.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_message_icon_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_message_icon_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_room_card.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_room_card.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_message_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_message_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_filter_chip.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_filter_chip.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_zap_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_zap_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_filter_glass.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_filter_glass.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_btn_orange_light.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_btn_orange_light.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_change_password.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_change_password.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_hot_badge.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_hot_badge.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_stage_bar.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_stage_bar.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_faq.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_faq.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_phone_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_phone_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_message.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_message.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_x_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_x_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_mail_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_mail_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_search_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_search_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_plug_blue_16.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_plug_blue_16.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_activity_main.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_status_pill_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_status_pill_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_seat_occupied.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_seat_occupied.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_arrow_left.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_arrow_left.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_settings_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_settings_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_chevron_down.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_chevron_down.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_tag_green.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_tag_green.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_info_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_info_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_input_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_input_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_clock_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_clock_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_shield_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_shield_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_rule_section.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_rule_section.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_bell_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_bell_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_btn_blue.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_btn_blue.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_fragment_home.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_credit_score_row.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_credit_score_row.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/xml_network_security_config.xml.flat",
+        "source": "com.studyroom.app-debug-35:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_search_white.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_search_white.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_calendar_orange.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_calendar_orange.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/layout_item_rule_item.xml.flat",
+        "source": "com.studyroom.app-main-36:/layout/item_rule_item.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_ic_phone_gray.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/ic_phone_gray.xml"
+    },
+    {
+        "merged": "com.studyroom.app-merged_res-34:/drawable_bg_filter_badge.xml.flat",
+        "source": "com.studyroom.app-main-36:/drawable/bg_filter_badge.xml"
+    }
+]

@@ -1,0 +1,14 @@
+target/
+*.iml
+*.log
+
+# IDEA：只提交稳定配置，不提交 workspace（易损坏导致闪退）
+.idea/*
+!.idea/misc.xml
+!.idea/compiler.xml
+!.idea/encodings.xml
+!.idea/runConfigurations/
+
+# 本机数据库覆盖（勿提交密码）
+application-local.yml
+src/main/resources/application-local.yml

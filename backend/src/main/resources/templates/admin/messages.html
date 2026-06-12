@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>消息管理 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header page-header-row">
+                <div>
+                    <h2>消息管理</h2>
+                    <p>向用户发布通知，消息将推送至 Android App 消息页</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="btn-secondary" data-open-modal="modal-publish-message">发布消息</button>
+                </div>
+            </header>
+
+            <section class="panel">
+                <h3>已发送消息</h3>
+                <div class="table-wrap">
+                    <table class="data-table" th:if="${messages != null and !messages.isEmpty()}">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>用户</th>
+                            <th>类型</th>
+                            <th>标题</th>
+                            <th>内容</th>
+                            <th>时间</th>
+                            <th>已读</th>
+                            <th class="text-right">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="msg : ${messages}">
+                            <td th:text="${msg.id}">1</td>
+                            <td class="font-medium" th:text="${msg.account}">user</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${T(com.studyroom.app.admin.AdminLabels).messageTypeClass(msg.type)}"
+                                      th:text="${T(com.studyroom.app.admin.AdminLabels).messageTypeLabel(msg.type)}">公告</span>
+                            </td>
+                            <td th:text="${msg.title}">标题</td>
+                            <td class="truncate" th:text="${msg.content}">内容</td>
+                            <td class="text-muted" th:text="${msg.timeLabel}">刚刚</td>
+                            <td th:text="${msg.isRead} ? '是' : '否'">否</td>
+                            <td class="text-right actions-cell">
+                                <form th:action="@{/admin/messages/{id}/delete(id=${msg.id})}" method="post"
+                                      onsubmit="return confirm('确定删除该消息？');">
+                                    <button type="submit" class="btn-action btn-action-danger">
+                                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                        删除
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" th:if="${messages == null or messages.isEmpty()}">暂无消息记录</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-publish-message" aria-hidden="true" role="dialog" aria-labelledby="modal-publish-title">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3 id="modal-publish-title">发布消息</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/messages/publish}" method="post" data-modal-create="true">
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>接收用户</label>
+                        <select class="form-input" name="userId">
+                            <option value="">全部普通用户</option>
+                            <option th:each="user : ${users}"
+                                    th:if="${user.role == 'USER'}"
+                                    th:value="${user.id}"
+                                    th:text="${user.displayName + ' (' + user.account + ')'}">用户</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>消息类型</label>
+                        <select class="form-input" name="type" required>
+                            <option value="info">系统公告</option>
+                            <option value="warning">提醒</option>
+                            <option value="success">成功通知</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>标题</label>
+                        <input class="form-input" type="text" name="title" required maxlength="128"
+                               placeholder="如：系统维护通知"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>内容</label>
+                        <textarea class="form-input form-textarea" name="content" required rows="4"
+                                  placeholder="请输入消息正文"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">发布消息</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="orange_50">#111827</color>
+    <color name="orange_100">#1F2937</color>
+    <color name="orange_200">#374151</color>
+    <color name="amber_100">#451A03</color>
+    <color name="surface">#1F2937</color>
+    <color name="background_end">#1F2937</color>
+    <color name="filter_chip_inactive_bg">#374151</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray_50">#111827</color>
+    <color name="gray_100">#1F2937</color>
+    <color name="gray_200">#374151</color>
+    <color name="gray_300">#4B5563</color>
+    <color name="gray_400">#9CA3AF</color>
+    <color name="gray_500">#D1D5DB</color>
+    <color name="gray_600">#E5E7EB</color>
+    <color name="gray_700">#F3F4F6</color>
+    <color name="gray_800">#F9FAFB</color>
+    <color name="gray_900">#FFFFFF</color>
+    <color name="blue_50">#1E3A5F</color>
+    <color name="green_50">#14532D</color>
+    <color name="red_50">#450A0A</color>
+    <color name="purple_50">#3B0764</color>
+    <color name="nav_inactive">#9CA3AF</color>
+</resources>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>违规记录 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header page-header-row">
+                <div>
+                    <h2>违规记录管理</h2>
+                    <p>录入、处理违规记录，变更将同步至 Android App</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-violation">新增违规记录</button>
+                </div>
+            </header>
+
+            <div class="table-wrap">
+                <table class="data-table" th:if="${violations != null and !violations.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>用户</th>
+                        <th>类型</th>
+                        <th>说明</th>
+                        <th>时间</th>
+                        <th>处罚</th>
+                        <th>状态</th>
+                        <th class="text-right">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="v : ${violations}">
+                        <td th:text="${v.userAccount}">user</td>
+                        <td th:text="${v.type}">type</td>
+                        <td class="truncate" th:text="${v.description}" th:title="${v.description}">desc</td>
+                        <td><span th:text="${v.date}">date</span> <span th:text="${v.time}">time</span></td>
+                        <td th:text="${v.penalty}">penalty</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${T(com.studyroom.app.admin.AdminLabels).violationStatusClass(v.status)}"
+                                  th:text="${T(com.studyroom.app.admin.AdminLabels).violationStatusLabel(v.status)}">状态</span>
+                        </td>
+                        <td class="text-right actions-cell">
+                            <form th:action="@{/admin/violations/{id}/update(id=${v.id})}" method="post" style="display:inline">
+                                <input type="hidden" name="status" th:value="${v.status == 'pending' ? 'resolved' : 'pending'}"/>
+                                <input type="hidden" name="penalty" th:value="${v.penalty}"/>
+                                <button type="submit" class="btn-action btn-action-primary"
+                                        th:text="${v.status == 'pending' ? '标记已处理' : '标记待处理'}">处理</button>
+                            </form>
+                            <span class="edit-payload"
+                                  th:attr="data-action=@{/admin/violations/{id}/update(id=${v.id})},
+                                           data-type=${v.type},
+                                           data-description=${v.description},
+                                           data-date=${v.date},
+                                           data-time=${v.time},
+                                           data-penalty=${v.penalty},
+                                           data-status=${v.status}"></span>
+                            <button type="button" class="btn-action btn-action-primary btn-modal-edit"
+                                    data-open-modal="modal-edit-violation">
+                                <span class="btn-action-icon" aria-hidden="true">✎</span>
+                                编辑
+                            </button>
+                            <form th:action="@{/admin/violations/{id}/delete(id=${v.id})}" method="post"
+                                  onsubmit="return confirm('确定删除该违规记录？');">
+                                <button type="submit" class="btn-action btn-action-danger">
+                                    <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                    删除
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p class="empty-state" th:if="${violations == null or violations.isEmpty()}">暂无违规记录</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-create-violation" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>新增违规记录</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/violations}" method="post" data-modal-create="true">
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>用户</label>
+                        <select class="form-input" name="userId" required>
+                            <option th:each="user : ${users}"
+                                    th:if="${user.role == 'USER'}"
+                                    th:value="${user.id}"
+                                    th:text="${user.displayName + ' (' + user.account + ')'}">用户</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>类型</label>
+                        <input class="form-input" type="text" name="type" required placeholder="如：未按时签到"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>说明</label>
+                        <input class="form-input" type="text" name="description" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input class="form-input" type="date" name="date" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>时间</label>
+                        <input class="form-input" type="time" name="time" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>处罚</label>
+                        <input class="form-input" type="text" name="penalty" value="记录1次违规" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select class="form-input" name="status">
+                            <option value="pending">待处理</option>
+                            <option value="resolved">已处理</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建记录</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-violation" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>编辑违规记录</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>类型</label>
+                        <input class="form-input" type="text" name="type" required/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>说明</label>
+                        <input class="form-input" type="text" name="description" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input class="form-input" type="date" name="date" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>时间</label>
+                        <input class="form-input" type="time" name="time" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>处罚</label>
+                        <input class="form-input" type="text" name="penalty" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>状态</label>
+                        <select class="form-input" name="status">
+                            <option value="pending">待处理</option>
+                            <option value="resolved">已处理</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

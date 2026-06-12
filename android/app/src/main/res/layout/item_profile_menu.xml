@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_menu_item_ripple"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/radius_lg"
+    android:paddingVertical="@dimen/radius_lg">
+
+    <FrameLayout
+        android:layout_width="@dimen/size_40dp"
+        android:layout_height="@dimen/size_40dp"
+        android:background="@drawable/bg_menu_icon_orange">
+
+        <ImageView
+            android:id="@+id/ivMenuIcon"
+            android:layout_width="@dimen/spacing_lg"
+            android:layout_height="@dimen/spacing_lg"
+            android:layout_gravity="center"
+            android:contentDescription="@null" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvMenuLabel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/radius_md"
+        android:layout_weight="1"
+        android:textColor="@color/gray_800"
+        android:textSize="@dimen/size_15sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:layout_width="@dimen/spacing_lg"
+        android:layout_height="@dimen/spacing_lg"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_chevron_right" />
+</LinearLayout>

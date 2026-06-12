@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>用户管理 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header page-header-row">
+                <div>
+                    <h2>用户管理</h2>
+                    <p>增删改查用户，与 Android App 登录账号保持同步</p>
+                </div>
+                <div class="page-header-actions">
+                    <form method="get" th:action="@{/admin/users}" class="search-form">
+                        <input class="form-input" type="search" name="q" th:value="${q}" placeholder="搜索账号或昵称"/>
+                        <button type="submit" class="filter-btn">搜索</button>
+                    </form>
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-user">新增用户</button>
+                </div>
+            </header>
+
+            <div class="table-wrap">
+                <table class="data-table" th:if="${users != null and !users.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>账号</th>
+                        <th>昵称</th>
+                        <th>角色</th>
+                        <th>注册时间</th>
+                        <th class="text-right">操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}">1</td>
+                        <td class="font-medium" th:text="${user.account}">account</td>
+                        <td th:text="${user.displayName}">昵称</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${T(com.studyroom.app.admin.AdminLabels).roleClass(user.role)}"
+                                  th:text="${T(com.studyroom.app.admin.AdminLabels).roleLabel(user.role)}">普通用户</span>
+                        </td>
+                        <td class="text-muted" th:text="${user.createdAt}">2026-01-01</td>
+                        <td class="text-right actions-cell">
+                            <span class="edit-payload"
+                                  th:attr="data-action=@{/admin/users/{id}/update(id=${user.id})},
+                                           data-display-name=${user.displayName},
+                                           data-role=${user.role}"></span>
+                            <button type="button" class="btn-action btn-action-primary btn-modal-edit"
+                                    data-open-modal="modal-edit-user">
+                                <span class="btn-action-icon" aria-hidden="true">✎</span>
+                                编辑
+                            </button>
+                            <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post"
+                                  onsubmit="return confirm('确定删除该用户？');">
+                                <input type="hidden" name="q" th:if="${q != null and !q.isEmpty()}" th:value="${q}"/>
+                                <button type="submit" class="btn-action btn-action-danger">
+                                    <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                    删除
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <p class="empty-state" th:if="${users == null or users.isEmpty()}">暂无用户</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-create-user" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>新增用户</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/users}" method="post" data-modal-create="true">
+            <input type="hidden" name="q" th:if="${q != null and !q.isEmpty()}" th:value="${q}"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>账号（学号/手机号）</label>
+                        <input class="form-input" type="text" name="account" required minlength="6" placeholder="学号或11位手机号"/>
+                    </div>
+                    <div class="form-group">
+                        <label>昵称</label>
+                        <input class="form-input" type="text" name="displayName" required minlength="2" maxlength="32"/>
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <input class="form-input" type="password" name="password" required minlength="6"/>
+                    </div>
+                    <div class="form-group">
+                        <label>角色</label>
+                        <select class="form-input" name="role">
+                            <option value="USER" selected>普通用户</option>
+                            <option value="ADMIN">管理员</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建用户</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-user" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>编辑用户</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <input type="hidden" name="q" th:if="${q != null and !q.isEmpty()}" th:value="${q}"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>昵称</label>
+                        <input class="form-input" type="text" name="displayName" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>角色</label>
+                        <select class="form-input" name="role">
+                            <option value="USER">普通用户</option>
+                            <option value="ADMIN">管理员</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>重置密码（留空不修改）</label>
+                        <input class="form-input" type="password" name="password" minlength="6" placeholder="至少6位"/>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

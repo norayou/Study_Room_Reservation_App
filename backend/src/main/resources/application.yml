@@ -1,0 +1,50 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      # 管理后台：登录后最长 12 小时；期间仅「退出登录」或到期会登出（页面心跳续期空闲计时）
+      timeout: 12h
+
+spring:
+  application:
+    name: study-room-backend
+  flyway:
+    enabled: true
+    # 主库已有表结构：仅 baseline 到 v1，不重复执行 V1__baseline.sql
+    baseline-on-migrate: true
+    baseline-version: 1
+    locations: classpath:db/migration
+    clean-disabled: true
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/study_room?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      # 表结构由 Flyway 管理；启动时只校验 Entity 与库一致，不再自动改表
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+app:
+  jwt:
+    # 开发环境使用默认值；生产请设置环境变量 JWT_SECRET
+    secret: ${JWT_SECRET:study-room-jwt-secret-key-change-in-production-2026}
+    expiration-ms: 86400000
+  admin:
+    # 仅首次创建 admin 账号时使用；生产请设置 ADMIN_INITIAL_PASSWORD
+    initial-password: ${ADMIN_INITIAL_PASSWORD:admin123}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  packages-to-scan: com.studyroom.app.controller
+  paths-to-match: /api/**

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>预约订单 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header page-header-row">
+                <div class="page-header-main">
+                    <h2>预约订单</h2>
+                    <p>查看详情、按自习室筛选、批量取消；App 新预约将自动同步到本页</p>
+                    <div class="orders-refresh-bar">
+                        <span class="refresh-status" id="orders-refresh-status">自动刷新已开启</span>
+                        <label class="auto-refresh-toggle">
+                            <input type="checkbox" id="orders-auto-refresh" checked="checked"/>
+                            自动刷新
+                        </label>
+                        <button type="button" class="btn-action btn-action-info" id="orders-refresh-now">立即刷新</button>
+                    </div>
+                </div>
+                <div class="filter-bar">
+                    <a th:href="@{/admin/orders}" class="filter-btn"
+                       th:classappend="${status == '' and roomId == null} ? ' active' : ''">全部</a>
+                    <a th:href="@{/admin/orders(status='pending')}" class="filter-btn"
+                       th:classappend="${status == 'pending'} ? ' active' : ''">待签到</a>
+                    <a th:href="@{/admin/orders(status='ongoing')}" class="filter-btn"
+                       th:classappend="${status == 'ongoing'} ? ' active' : ''">进行中</a>
+                    <a th:href="@{/admin/orders(status='completed')}" class="filter-btn"
+                       th:classappend="${status == 'completed'} ? ' active' : ''">已完成</a>
+                    <a th:href="@{/admin/orders(status='cancelled')}" class="filter-btn"
+                       th:classappend="${status == 'cancelled'} ? ' active' : ''">已取消</a>
+                </div>
+            </header>
+
+            <form class="panel filter-form" method="get" th:action="@{/admin/orders}">
+                <input type="hidden" name="status" th:value="${status}"/>
+                <div class="form-group" style="margin:0; flex:1;">
+                    <label>按自习室筛选</label>
+                    <select class="form-input" name="roomId" onchange="this.form.submit()">
+                        <option value="">全部自习室</option>
+                        <option th:each="room : ${rooms}" th:value="${room.id}" th:text="${room.name}"
+                                th:selected="${roomId != null and roomId == room.id}">自习室</option>
+                    </select>
+                </div>
+            </form>
+
+            <form id="orders-batch-form" th:action="@{/admin/orders/batch-cancel}" method="post"
+                  th:with="cancellableOrders=${orders != null ? orders.?[status == 'pending' or status == 'ongoing'] : null}"
+                  th:attr="data-filter-status=${status},data-filter-room-id=${roomId != null ? roomId : ''}">
+                <input type="hidden" name="status" th:value="${status}"/>
+                <input type="hidden" name="roomId" th:if="${roomId != null}" th:value="${roomId}"/>
+                <div class="batch-bar" id="orders-batch-bar" th:style="${cancellableOrders != null and !cancellableOrders.isEmpty()} ? '' : 'display:none'">
+                    <span class="batch-hint">已勾选 <strong id="orders-selected-count">0</strong> / <span id="orders-cancellable-total" th:text="${#lists.size(cancellableOrders)}">0</span> 条可取消订单</span>
+                    <button type="submit" class="btn-action btn-action-danger btn-batch">
+                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                        批量取消选中
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" id="orders-table" th:if="${orders != null and !orders.isEmpty()}">
+                        <thead>
+                        <tr>
+                            <th class="col-check">
+                                <input type="checkbox" id="select-all-orders" aria-label="全选可取消订单"/>
+                            </th>
+                            <th>ID</th>
+                            <th>用户</th>
+                            <th>自习室</th>
+                            <th>座位</th>
+                            <th>日期 / 时段</th>
+                            <th>状态</th>
+                            <th class="text-right">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                        <tr th:each="order : ${orders}">
+                            <td class="col-check">
+                                <input type="checkbox" class="order-select-cb" name="orderIds" th:value="${order.id}"
+                                       th:if="${order.status == 'pending' or order.status == 'ongoing'}"/>
+                            </td>
+                            <td th:text="${order.id}">1</td>
+                            <td th:text="${order.userAccount}">user</td>
+                            <td th:text="${order.roomName}">自习室</td>
+                            <td><span th:text="${order.seatNumber}">1</span> 号</td>
+                            <td><span th:text="${order.date}">date</span> · <span th:text="${order.timeSlot}">slot</span></td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${T(com.studyroom.app.admin.AdminLabels).orderStatusClass(order.status)}"
+                                      th:text="${T(com.studyroom.app.admin.AdminLabels).orderStatusLabel(order.status)}">状态</span>
+                            </td>
+                            <td class="text-right actions-cell">
+                                <span class="edit-payload"
+                                      th:attr="data-check-in-deadline=${order.checkInDeadline != null ? order.checkInDeadline : '—'},
+                                               data-check-in-time=${order.checkInTime != null ? order.checkInTime : '—'},
+                                               data-duration=${order.duration != null ? order.duration : '—'},
+                                               data-extend-note=${order.extendNote != null ? order.extendNote : '—'},
+                                               data-created-at=${order.createdAt}"></span>
+                                <button type="button" class="btn-action btn-action-info btn-modal-edit"
+                                        data-open-modal="modal-order-detail">
+                                    <span class="btn-action-icon" aria-hidden="true">ⓘ</span>
+                                    详情
+                                </button>
+                                <form th:if="${order.status == 'pending' or order.status == 'ongoing'}"
+                                      th:action="@{/admin/orders/{id}/cancel(id=${order.id})}"
+                                      method="post" style="display:inline">
+                                    <input type="hidden" name="status" th:value="${status}"/>
+                                    <input type="hidden" name="roomId" th:if="${roomId != null}" th:value="${roomId}"/>
+                                    <button type="submit" class="btn-action btn-action-danger"
+                                            onclick="return confirm('确定取消该预约？');">
+                                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                        取消
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" id="orders-empty-state" th:if="${orders == null or orders.isEmpty()}">暂无订单</p>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-order-detail" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>订单详情</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <div class="admin-modal-body detail-readonly">
+            <p><strong>签到截止：</strong><span id="detail-check-in-deadline">—</span></p>
+            <p><strong>签到时间：</strong><span id="detail-check-in-time">—</span></p>
+            <p><strong>时长：</strong><span id="detail-duration">—</span></p>
+            <p><strong>延长说明：</strong><span id="detail-extend-note">—</span></p>
+            <p><strong>创建时间：</strong><span id="detail-created-at">—</span></p>
+        </div>
+        <div class="admin-modal-footer">
+            <button type="button" class="btn-secondary" data-close-modal="true">关闭</button>
+        </div>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

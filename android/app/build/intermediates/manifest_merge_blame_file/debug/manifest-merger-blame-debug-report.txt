@@ -1,0 +1,164 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.studyroom.app"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+8-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml
+9        android:targetSdkVersion="34" />
+9-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:4:5-67
+11-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:4:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.9.0] C:\Users\柚柚\.gradle\caches\transforms-3\55dedc70b95a473650eda30d4efd0f99\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+14        android:name="com.studyroom.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.9.0] C:\Users\柚柚\.gradle\caches\transforms-3\55dedc70b95a473650eda30d4efd0f99\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.9.0] C:\Users\柚柚\.gradle\caches\transforms-3\55dedc70b95a473650eda30d4efd0f99\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="com.studyroom.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.9.0] C:\Users\柚柚\.gradle\caches\transforms-3\55dedc70b95a473650eda30d4efd0f99\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.9.0] C:\Users\柚柚\.gradle\caches\transforms-3\55dedc70b95a473650eda30d4efd0f99\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:6:5-32:19
+20        android:name="com.studyroom.app.StudyRoomApp"
+20-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:7:9-37
+21        android:allowBackup="true"
+21-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:8:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.9.0] C:\Users\柚柚\.gradle\caches\transforms-3\55dedc70b95a473650eda30d4efd0f99\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+25        android:icon="@drawable/ic_book_open"
+25-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:9:9-46
+26        android:label="@string/app_name"
+26-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:10:9-41
+27        android:networkSecurityConfig="@xml/network_security_config"
+27-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:12:9-69
+28        android:supportsRtl="true"
+28-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:11:9-35
+29        android:testOnly="true"
+30        android:theme="@style/Theme.StudyRoom" >
+30-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:13:9-47
+31        <activity
+31-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:14:9-21:20
+32            android:name="com.studyroom.app.ui.LoginActivity"
+32-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:15:13-45
+33            android:exported="true" >
+33-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:16:13-36
+34            <intent-filter>
+34-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:17:13-20:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:18:17-69
+35-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:18:25-66
+36
+37                <category android:name="android.intent.category.LAUNCHER" />
+37-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:19:17-77
+37-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:19:27-74
+38            </intent-filter>
+39        </activity>
+40        <activity android:name="com.studyroom.app.ui.RegisterActivity" />
+40-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:22:9-57
+40-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:22:19-54
+41        <activity android:name="com.studyroom.app.ui.MainActivity" />
+41-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:23:9-53
+41-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:23:19-50
+42        <activity android:name="com.studyroom.app.ui.StudyRoomListActivity" />
+42-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:24:9-62
+42-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:24:19-59
+43        <activity android:name="com.studyroom.app.ui.StudyRoomDetailActivity" />
+43-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:25:9-64
+43-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:25:19-61
+44        <activity android:name="com.studyroom.app.ui.SeatSelectionActivity" />
+44-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:26:9-62
+44-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:26:19-59
+45        <activity android:name="com.studyroom.app.ui.SettingsActivity" />
+45-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:27:9-57
+45-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:27:19-54
+46        <activity android:name="com.studyroom.app.ui.ChangePasswordActivity" />
+46-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:28:9-63
+46-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:28:19-60
+47        <activity android:name="com.studyroom.app.ui.ViolationsActivity" />
+47-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:29:9-59
+47-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:29:19-56
+48        <activity android:name="com.studyroom.app.ui.RulesActivity" />
+48-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:30:9-54
+48-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:30:19-51
+49        <activity android:name="com.studyroom.app.ui.HelpActivity" />
+49-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:31:9-53
+49-->E:\GDBYwork\app_work\Study_Room_Reservation_App_react_version1\android\app\src\main\AndroidManifest.xml:31:19-50
+50
+51        <provider
+51-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+52            android:name="androidx.startup.InitializationProvider"
+52-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+53            android:authorities="com.studyroom.app.androidx-startup"
+53-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+54            android:exported="false" >
+54-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+55            <meta-data
+55-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+56                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+56-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+57                android:value="androidx.startup" />
+57-->[androidx.emoji2:emoji2:1.2.0] C:\Users\柚柚\.gradle\caches\transforms-3\58734ab3db9d01442ffac75a0ea2bc68\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+58            <meta-data
+58-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\柚柚\.gradle\caches\transforms-3\25269b7bd72d9a2134a14b4ac7ff36e5\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:29:13-31:52
+59                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+59-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\柚柚\.gradle\caches\transforms-3\25269b7bd72d9a2134a14b4ac7ff36e5\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:30:17-78
+60                android:value="androidx.startup" />
+60-->[androidx.lifecycle:lifecycle-process:2.6.1] C:\Users\柚柚\.gradle\caches\transforms-3\25269b7bd72d9a2134a14b4ac7ff36e5\transformed\lifecycle-process-2.6.1\AndroidManifest.xml:31:17-49
+61            <meta-data
+61-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+62                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+62-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+63                android:value="androidx.startup" />
+63-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+64        </provider>
+65
+66        <receiver
+66-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+67            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+67-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+68            android:directBootAware="false"
+68-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+69            android:enabled="true"
+69-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+70            android:exported="true"
+70-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+71            android:permission="android.permission.DUMP" >
+71-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+72            <intent-filter>
+72-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+73                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+73-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+73-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+74            </intent-filter>
+75            <intent-filter>
+75-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+76                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+76-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+77            </intent-filter>
+78            <intent-filter>
+78-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+79                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+79-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+79-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+80            </intent-filter>
+81            <intent-filter>
+81-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+82                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+82-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+82-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\柚柚\.gradle\caches\transforms-3\15243181c2f23928d559fe6eaa375031\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+83            </intent-filter>
+84        </receiver>
+85    </application>
+86
+87</manifest>

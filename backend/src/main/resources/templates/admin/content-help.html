@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>帮助中心 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header">
+                <h2>帮助中心</h2>
+                <p>先新增「帮助分组」，再在该分组下添加 FAQ；App 按分组展示问题与答案</p>
+            </header>
+
+            <section class="panel">
+                <div class="panel-header-row">
+                    <h3>① 帮助分组</h3>
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-help-group">新增分组</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" th:if="${helpGroups != null and !helpGroups.isEmpty()}">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>分组名称</th>
+                            <th>排序</th>
+                            <th class="text-right">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="g : ${helpGroups}">
+                            <td th:text="${g.id}">1</td>
+                            <td th:text="${g.sectionTitle}">预约相关</td>
+                            <td th:text="${g.sortOrder}">0</td>
+                            <td class="text-right actions-cell">
+                                <span class="edit-payload"
+                                      th:attr="data-action=@{/admin/content/{id}/update(id=${g.id})},
+                                               data-category='help_header',
+                                               data-section-title=${g.sectionTitle},
+                                               data-sort-order=${g.sortOrder}"></span>
+                                <button type="button" class="btn-action btn-action-primary btn-modal-edit"
+                                        data-open-modal="modal-edit-help-group">
+                                    <span class="btn-action-icon" aria-hidden="true">✎</span>
+                                    编辑
+                                </button>
+                                <form th:action="@{/admin/content/{id}/delete(id=${g.id})}" method="post"
+                                      onsubmit="return confirm('删除分组不会自动删除其下 FAQ，确定删除？');">
+                                    <input type="hidden" name="category" value="help_header"/>
+                                    <button type="submit" class="btn-action btn-action-danger">
+                                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                        删除
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" th:if="${helpGroups == null or helpGroups.isEmpty()}">请先新增至少一个帮助分组</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header-row">
+                    <h3>② FAQ 条目</h3>
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-help"
+                            th:disabled="${helpSections == null or helpSections.isEmpty()}">新增 FAQ</button>
+                </div>
+                <p class="content-hint-note" th:if="${helpSections == null or helpSections.isEmpty()}">
+                    需先创建帮助分组后，才能添加 FAQ。
+                </p>
+                <div class="table-wrap">
+                    <table class="data-table" th:if="${helpItems != null and !helpItems.isEmpty()}">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>分组</th>
+                            <th>问题</th>
+                            <th>答案</th>
+                            <th>排序</th>
+                            <th class="text-right">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="c : ${helpItems}">
+                            <td th:text="${c.id}">1</td>
+                            <td th:text="${c.sectionTitle}">分组</td>
+                            <td class="truncate" th:text="${c.title}">问题</td>
+                            <td class="truncate" th:text="${c.body}">答案</td>
+                            <td th:text="${c.sortOrder}">0</td>
+                            <td class="text-right actions-cell">
+                                <span class="edit-payload"
+                                      th:attr="data-action=@{/admin/content/{id}/update(id=${c.id})},
+                                               data-category='help',
+                                               data-section-title=${c.sectionTitle},
+                                               data-title=${c.title != null ? c.title : ''},
+                                               data-body=${c.body},
+                                               data-sort-order=${c.sortOrder}"></span>
+                                <button type="button" class="btn-action btn-action-primary btn-modal-edit"
+                                        data-open-modal="modal-edit-help">
+                                    <span class="btn-action-icon" aria-hidden="true">✎</span>
+                                    编辑
+                                </button>
+                                <form th:action="@{/admin/content/{id}/delete(id=${c.id})}" method="post"
+                                      onsubmit="return confirm('确定删除该 FAQ？');">
+                                    <input type="hidden" name="category" value="help"/>
+                                    <button type="submit" class="btn-action btn-action-danger">
+                                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                        删除
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" th:if="${helpItems == null or helpItems.isEmpty()}">暂无 FAQ</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-create-help-group" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>新增帮助分组</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/content}" method="post" data-modal-create="true">
+            <input type="hidden" name="category" value="help_header"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>分组名称</label>
+                        <input class="form-input" type="text" name="sectionTitle" required placeholder="如：预约相关"/>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder" value="0"/>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建分组</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-help-group" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>编辑帮助分组</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <input type="hidden" name="category" value="help_header"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>分组名称</label>
+                        <input class="form-input" type="text" name="sectionTitle" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder"/>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-create-help" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>新增 FAQ</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/content}" method="post" data-modal-create="true">
+            <input type="hidden" name="category" value="help"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>所属分组</label>
+                        <select class="form-input" name="sectionTitle" required>
+                            <option value="" disabled selected>请选择已有分组</option>
+                            <option th:each="section : ${helpSections}" th:value="${section}" th:text="${section}">分组</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder" value="0"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>问题（标题）</label>
+                        <input class="form-input" type="text" name="title" required placeholder="如：如何预约自习室座位？"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>答案（正文）</label>
+                        <textarea class="form-input form-textarea" name="body" required rows="4" placeholder="填写详细解答"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-help" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>编辑 FAQ</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <input type="hidden" name="category" value="help"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>所属分组</label>
+                        <select class="form-input" name="sectionTitle" required>
+                            <option th:each="section : ${helpSections}" th:value="${section}" th:text="${section}">分组</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>问题（标题）</label>
+                        <input class="form-input" type="text" name="title" required/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>答案（正文）</label>
+                        <textarea class="form-input form-textarea" name="body" required rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

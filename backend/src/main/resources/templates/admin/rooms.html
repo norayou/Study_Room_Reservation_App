@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>自习室管理 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header page-header-row">
+                <div>
+                    <h2>自习室管理</h2>
+                    <p>增删改查自习室，变更将实时同步至 Android App</p>
+                </div>
+                <div class="page-header-actions">
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-room">新增自习室</button>
+                </div>
+            </header>
+
+            <div class="room-list" th:if="${rooms != null and !rooms.isEmpty()}">
+                <div class="room-card" th:each="room : ${rooms}">
+                    <div class="room-info">
+                        <h3 th:text="${room.name}">自习室</h3>
+                        <p class="room-meta" th:if="${room.locationLabel != null}" th:text="${room.locationLabel}">位置</p>
+                        <p class="room-meta" th:if="${room.description != null}" th:text="${room.description}">描述</p>
+                        <p class="room-meta">
+                            座位 <span th:text="${room.available}">0</span>/<span th:text="${room.total}">0</span>
+                            · 插座<span th:text="${room.hasSocket} ? '有' : '无'">有</span>
+                            · <span th:text="${room.isSilent} ? '静音区' : '普通区'">静音区</span>
+                            · 开放 <span th:text="${room.openTime}">08:00 - 22:00</span>
+                        </p>
+                        <p class="room-heat">今日热度：<span th:text="${room.todayHeat}">0</span>%（按当日 pending+ongoing 占座率自动计算）</p>
+                    </div>
+                    <div class="room-actions">
+                        <form th:action="@{/admin/rooms/{id}/toggle-open(id=${room.id})}" method="post" style="display:inline">
+                            <button type="submit"
+                                    class="btn-toggle"
+                                    th:classappend="${room.isOpen} ? ' open' : ' closed'"
+                                    th:text="${room.isOpen} ? '营业中' : '已关闭'">营业中</button>
+                        </form>
+                        <span class="edit-payload"
+                              th:attr="data-action=@{/admin/rooms/{id}/update(id=${room.id})},
+                                       data-name=${room.name},
+                                       data-location=${room.location},
+                                       data-building=${room.building},
+                                       data-floor=${room.floor},
+                                       data-description=${room.description != null ? room.description : ''},
+                                       data-cover-image-url=${room.coverImageUrl != null ? room.coverImageUrl : ''},
+                                       data-total-seats=${room.total},
+                                       data-open-time=${room.openTime},
+                                       data-has-socket=${room.hasSocket},
+                                       data-is-silent=${room.isSilent},
+                                       data-is-open=${room.isOpen},
+                                       data-is-hot=${room.hot}"></span>
+                        <button type="button" class="btn-action btn-action-primary btn-modal-edit" data-open-modal="modal-edit-room">
+                            <span class="btn-action-icon" aria-hidden="true">✎</span>
+                            编辑
+                        </button>
+                        <form th:action="@{/admin/rooms/{id}/delete(id=${room.id})}" method="post"
+                              onsubmit="return confirm('确定删除该自习室？进行中的预约将无法删除。');">
+                            <button type="submit" class="btn-action btn-action-danger">
+                                <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                删除
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <p class="empty-state" th:if="${rooms == null or rooms.isEmpty()}">暂无自习室，请点击「新增自习室」创建</p>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-create-room" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>新增自习室</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/rooms}" method="post" data-modal-create="true">
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>名称</label>
+                        <input class="form-input" type="text" name="name" required placeholder="如：静思阁"/>
+                    </div>
+                    <div class="form-group">
+                        <label>校区/位置</label>
+                        <input class="form-input" type="text" name="location" required placeholder="如：东校区"/>
+                    </div>
+                    <div class="form-group">
+                        <label>楼栋</label>
+                        <input class="form-input" type="text" name="building" required placeholder="如：图书馆"/>
+                    </div>
+                    <div class="form-group">
+                        <label>楼层</label>
+                        <input class="form-input" type="text" name="floor" required placeholder="如：3F"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>描述（可选）</label>
+                        <input class="form-input" type="text" name="description" placeholder="自习室简介"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>封面图 URL（可选）</label>
+                        <input class="form-input" type="url" name="coverImageUrl" placeholder="https://example.com/room.jpg"/>
+                    </div>
+                    <div class="form-group">
+                        <label>座位数</label>
+                        <input class="form-input" type="number" name="totalSeats" min="1" value="50" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>开放时间</label>
+                        <input class="form-input" type="text" name="openTime" value="08:00 - 22:00"/>
+                    </div>
+                    <div class="form-group checkbox-group form-span-2">
+                        <input type="hidden" name="hasSocket" value="false"/>
+                        <input type="hidden" name="isSilent" value="false"/>
+                        <input type="hidden" name="isOpen" value="false"/>
+                        <label><input type="checkbox" name="hasSocket" value="true" checked data-default-checked="true"/> 有插座</label>
+                        <label><input type="checkbox" name="isSilent" value="true" checked data-default-checked="true"/> 静音区</label>
+                        <label><input type="checkbox" name="isOpen" value="true" checked data-default-checked="true"/> 营业中</label>
+                        <label><input type="checkbox" name="isHot" value="true"/> 首页热门</label>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建自习室</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-room" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>编辑自习室</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>名称</label>
+                        <input class="form-input" type="text" name="name" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>校区</label>
+                        <input class="form-input" type="text" name="location" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>楼栋</label>
+                        <input class="form-input" type="text" name="building" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>楼层</label>
+                        <input class="form-input" type="text" name="floor" required/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>描述</label>
+                        <input class="form-input" type="text" name="description"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>封面图 URL（可选）</label>
+                        <input class="form-input" type="url" name="coverImageUrl" placeholder="https://example.com/room.jpg"/>
+                    </div>
+                    <div class="form-group">
+                        <label>座位数</label>
+                        <input class="form-input" type="number" name="totalSeats" min="1" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>开放时间</label>
+                        <input class="form-input" type="text" name="openTime"/>
+                    </div>
+                    <div class="form-group checkbox-group form-span-2">
+                        <input type="hidden" name="hasSocket" value="false"/>
+                        <input type="hidden" name="isSilent" value="false"/>
+                        <input type="hidden" name="isOpen" value="false"/>
+                        <input type="hidden" name="isHot" value="false"/>
+                        <label><input type="checkbox" name="hasSocket" value="true"/> 有插座</label>
+                        <label><input type="checkbox" name="isSilent" value="true"/> 静音区</label>
+                        <label><input type="checkbox" name="isOpen" value="true"/> 营业中</label>
+                        <label><input type="checkbox" name="isHot" value="true"/> 首页热门</label>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存修改</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

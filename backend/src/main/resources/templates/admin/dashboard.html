@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>数据概览 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header page-header-lg">
+                <h2>数据概览</h2>
+                <p>自习室预约系统运营数据一览</p>
+            </header>
+
+            <div class="stat-grid" th:if="${stats != null}">
+                <a th:href="@{/admin/users}" class="stat-card">
+                    <div class="stat-icon blue"><span th:replace="~{admin/icons :: i-users}"></span></div>
+                    <p class="stat-value" th:text="${stats.userCount}">0</p>
+                    <p class="stat-label">注册用户</p>
+                </a>
+                <a th:href="@{/admin/rooms}" class="stat-card">
+                    <div class="stat-icon orange"><span th:replace="~{admin/icons :: i-book}"></span></div>
+                    <p class="stat-value" th:text="${stats.roomCount}">0</p>
+                    <p class="stat-label">自习室</p>
+                </a>
+                <a th:href="@{/admin/orders}" class="stat-card">
+                    <div class="stat-icon amber"><span th:replace="~{admin/icons :: i-calendar}"></span></div>
+                    <p class="stat-value" th:text="${stats.orderCount}">0</p>
+                    <p class="stat-label">总预约</p>
+                </a>
+                <a th:href="@{/admin/orders}" class="stat-card">
+                    <div class="stat-icon emerald"><span th:replace="~{admin/icons :: i-trend}"></span></div>
+                    <p class="stat-value" th:text="${stats.todayOrderCount}">0</p>
+                    <p class="stat-label">今日预约</p>
+                </a>
+                <a th:href="@{/admin/orders(status='pending')}" class="stat-card">
+                    <div class="stat-icon yellow"><span th:replace="~{admin/icons :: i-calendar}"></span></div>
+                    <p class="stat-value" th:text="${stats.pendingOrderCount}">0</p>
+                    <p class="stat-label">待签到</p>
+                </a>
+                <a th:href="@{/admin/orders(status='ongoing')}" class="stat-card">
+                    <div class="stat-icon indigo"><span th:replace="~{admin/icons :: i-calendar}"></span></div>
+                    <p class="stat-value" th:text="${stats.ongoingOrderCount}">0</p>
+                    <p class="stat-label">进行中</p>
+                </a>
+                <a th:href="@{/admin/violations}" class="stat-card">
+                    <div class="stat-icon red"><span th:replace="~{admin/icons :: i-alert}"></span></div>
+                    <p class="stat-value" th:text="${stats.violationCount}">0</p>
+                    <p class="stat-label">违规记录</p>
+                </a>
+            </div>
+
+            <div class="panel">
+                <h3>今日自习室使用率</h3>
+                <div class="table-wrap" th:if="${utilization != null and !utilization.isEmpty()}">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>自习室</th>
+                            <th>座位</th>
+                            <th>今日预约</th>
+                            <th>进行中</th>
+                            <th>使用率</th>
+                            <th>热门</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="u : ${utilization}">
+                            <td class="font-medium" th:text="${u.roomName}">room</td>
+                            <td th:text="${u.totalSeats}">0</td>
+                            <td th:text="${u.todayOrders}">0</td>
+                            <td th:text="${u.ongoingOrders}">0</td>
+                            <td><span class="badge badge-blue" th:text="${u.utilizationPercent} + '%'">0%</span></td>
+                            <td>
+                                <span class="badge" th:classappend="${u.isHot} ? ' badge-orange' : ' badge-gray'"
+                                      th:text="${u.isHot} ? '是' : '否'">否</span>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>快捷操作</h3>
+                <div class="quick-actions">
+                    <a th:href="@{/admin/rooms}" class="chip-link orange">自习室增删改查</a>
+                    <a th:href="@{/admin/users}" class="chip-link orange">用户增删改查</a>
+                    <a th:href="@{/admin/messages}" class="chip-link amber">发布用户消息</a>
+                    <a th:href="@{/admin/content/help}" class="chip-link amber">帮助中心</a>
+                    <a th:href="@{/admin/content/rules}" class="chip-link amber">预约规则</a>
+                    <a th:href="@{/admin/orders}" class="chip-link amber">查看全部预约</a>
+                    <a th:href="@{/admin/violations}" class="chip-link red">违规记录</a>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

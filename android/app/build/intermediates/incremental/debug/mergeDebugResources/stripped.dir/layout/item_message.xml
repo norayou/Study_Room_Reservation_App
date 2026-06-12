@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/messageCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/radius_md"
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="@dimen/input_padding"
+    app:cardElevation="@dimen/size_6dp"
+    app:strokeWidth="0dp">
+
+    <LinearLayout
+        android:id="@+id/messageRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/spacing_md">
+
+        <FrameLayout
+            android:id="@+id/iconBox"
+            android:layout_width="@dimen/size_40dp"
+            android:layout_height="@dimen/size_40dp"
+            android:background="@drawable/bg_message_icon_orange">
+
+            <ImageView
+                android:id="@+id/ivTypeIcon"
+                android:layout_width="@dimen/spacing_lg"
+                android:layout_height="@dimen/spacing_lg"
+                android:layout_gravity="center"
+                android:contentDescription="@null" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/radius_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/gray_800"
+                    android:textSize="@dimen/text_size_medium"
+                    android:textStyle="bold" />
+
+                <View
+                    android:id="@+id/unreadDot"
+                    android:layout_width="@dimen/radius_sm"
+                    android:layout_height="@dimen/radius_sm"
+                    android:layout_marginStart="@dimen/radius_sm"
+                    android:background="@drawable/bg_unread_dot"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/size_4dp"
+                android:lineSpacingExtra="@dimen/size_2dp"
+                android:textColor="@color/gray_600"
+                android:textSize="@dimen/text_size_small" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/radius_md"
+                    android:layout_height="@dimen/radius_md"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_clock_gray" />
+
+                <TextView
+                    android:id="@+id/tvTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/size_4dp"
+                    android:textColor="@color/gray_400"
+                    android:textSize="@dimen/size_11sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

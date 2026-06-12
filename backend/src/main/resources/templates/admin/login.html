@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>管理后台登录 · 自习室预约系统</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="login-page">
+    <div class="login-wrap">
+        <div class="login-brand">
+            <div class="login-brand-icon">
+                <span class="brand-shield-icon">
+                    <th:block th:insert="~{admin/icons :: i-shield}"/>
+                </span>
+            </div>
+            <h1>管理后台登录</h1>
+            <p>自习室预约系统 · 管理员专用</p>
+        </div>
+
+        <div class="login-card">
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+            <form th:action="@{/admin/login}" method="post" class="login-form">
+                <div class="form-group">
+                    <label for="account">管理员账号</label>
+                    <div class="input-icon-wrap">
+                        <span class="input-icon">
+                            <th:block th:insert="~{admin/icons :: i-user}"/>
+                        </span>
+                        <input id="account" name="account" type="text" class="form-input form-input-icon" required
+                               autofocus placeholder="请输入账号" th:value="${account}"/>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-icon-wrap">
+                        <span class="input-icon">
+                            <th:block th:insert="~{admin/icons :: i-lock}"/>
+                        </span>
+                        <input id="password" name="password" type="password" class="form-input form-input-icon" required
+                               placeholder="请输入密码"/>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">进入管理后台</button>
+            </form>
+        </div>
+
+        <p class="login-footer-note">
+            <span th:replace="~{admin/icons :: i-book}"></span>
+            用户预约请使用 Android App
+        </p>
+    </div>
+</div>
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>

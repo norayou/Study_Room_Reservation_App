@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_profile"
+    android:orientation="vertical"
+    android:padding="@dimen/padding_page">
+
+    <FrameLayout
+        android:layout_width="@dimen/bottom_nav_height"
+        android:layout_height="@dimen/bottom_nav_height"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_icon_box_red_light">
+
+        <ImageView
+            android:layout_width="@dimen/spacing_xxl"
+            android:layout_height="@dimen/spacing_xxl"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_database_white"
+            app:tint="@color/red_500" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvClearTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:gravity="center"
+        android:textColor="@color/gray_800"
+        android:textSize="@dimen/size_20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvClearMessage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:gravity="center"
+        android:textColor="@color/gray_600"
+        android:textSize="@dimen/text_size_body" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xl"
+        android:background="@drawable/bg_orange_info_box"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <TextView
+            android:id="@+id/tvClearItemsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/gray_800"
+            android:textSize="@dimen/text_size_body"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvClearItem1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:textColor="@color/gray_600"
+            android:textSize="@dimen/size_12sp" />
+
+        <TextView
+            android:id="@+id/tvClearItem2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/size_4dp"
+            android:textColor="@color/gray_600"
+            android:textSize="@dimen/size_12sp" />
+
+        <TextView
+            android:id="@+id/tvClearItem3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/size_4dp"
+            android:textColor="@color/gray_600"
+            android:textSize="@dimen/size_12sp" />
+
+        <TextView
+            android:id="@+id/tvClearItem4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/size_4dp"
+            android:textColor="@color/gray_600"
+            android:textSize="@dimen/size_12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xl"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/radius_sm"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_secondary"
+            android:gravity="center"
+            android:paddingVertical="@dimen/radius_md"
+            android:textColor="@color/gray_700"
+            android:textSize="@dimen/size_15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnConfirm"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/radius_sm"
+            android:layout_weight="1"
+            android:background="@drawable/bg_rule_header_red"
+            android:gravity="center"
+            android:paddingVertical="@dimen/radius_md"
+            android:textColor="@color/white"
+            android:textSize="@dimen/size_15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

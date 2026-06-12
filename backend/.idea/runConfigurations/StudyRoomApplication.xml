@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="StudyRoomApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="study-room-backend" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.studyroom.app.StudyRoomApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

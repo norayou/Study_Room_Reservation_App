@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>预约规则 · 自习室管理后台</title>
+    <link rel="stylesheet" th:href="@{/admin/css/admin.css}"/>
+</head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments :: sidebar(${activeNav})}"></aside>
+    <main class="admin-main">
+        <div class="admin-content">
+            <div th:if="${message}" class="alert-success" th:text="${message}"></div>
+            <div th:if="${error}" class="alert-error" th:text="${error}"></div>
+
+            <header class="page-header">
+                <h2>预约规则</h2>
+                <p>先新增「规则区块」，再在该区块下添加「规则条目」；App 按区块分组展示</p>
+            </header>
+
+            <section class="panel">
+                <div class="panel-header-row">
+                    <h3>① 规则区块（章节标题）</h3>
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-rule-header">新增区块</button>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table" th:if="${ruleHeaders != null and !ruleHeaders.isEmpty()}">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>区块名称</th>
+                            <th>样式</th>
+                            <th>排序</th>
+                            <th class="text-right">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="h : ${ruleHeaders}">
+                            <td th:text="${h.id}">1</td>
+                            <td th:text="${h.sectionTitle}">预约相关</td>
+                            <td th:text="${h.styleKey != null ? h.styleKey : '—'}">blue</td>
+                            <td th:text="${h.sortOrder}">0</td>
+                            <td class="text-right actions-cell">
+                                <span class="edit-payload"
+                                      th:attr="data-action=@{/admin/content/{id}/update(id=${h.id})},
+                                               data-category='rules_header',
+                                               data-section-title=${h.sectionTitle},
+                                               data-sort-order=${h.sortOrder},
+                                               data-style-key=${h.styleKey != null ? h.styleKey : ''}"></span>
+                                <button type="button" class="btn-action btn-action-primary btn-modal-edit"
+                                        data-open-modal="modal-edit-rule-header">
+                                    <span class="btn-action-icon" aria-hidden="true">✎</span>
+                                    编辑
+                                </button>
+                                <form th:action="@{/admin/content/{id}/delete(id=${h.id})}" method="post"
+                                      onsubmit="return confirm('删除区块不会自动删除其下规则条目，确定删除？');">
+                                    <input type="hidden" name="category" value="rules_header"/>
+                                    <button type="submit" class="btn-action btn-action-danger">
+                                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                        删除
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" th:if="${ruleHeaders == null or ruleHeaders.isEmpty()}">请先新增至少一个规则区块</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-header-row">
+                    <h3>② 规则条目（列表内容）</h3>
+                    <button type="button" class="btn-secondary" data-open-modal="modal-create-rule-item"
+                            th:disabled="${ruleSections == null or ruleSections.isEmpty()}">新增条目</button>
+                </div>
+                <p class="content-hint-note" th:if="${ruleSections == null or ruleSections.isEmpty()}">
+                    需先创建规则区块后，才能添加规则条目。
+                </p>
+                <div class="table-wrap">
+                    <table class="data-table" th:if="${ruleItems != null and !ruleItems.isEmpty()}">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>所属区块</th>
+                            <th>规则正文</th>
+                            <th>排序</th>
+                            <th class="text-right">操作</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="r : ${ruleItems}">
+                            <td th:text="${r.id}">1</td>
+                            <td th:text="${r.sectionTitle}">预约相关</td>
+                            <td class="truncate" th:text="${r.body}">正文</td>
+                            <td th:text="${r.sortOrder}">0</td>
+                            <td class="text-right actions-cell">
+                                <span class="edit-payload"
+                                      th:attr="data-action=@{/admin/content/{id}/update(id=${r.id})},
+                                               data-category='rules',
+                                               data-section-title=${r.sectionTitle},
+                                               data-body=${r.body},
+                                               data-sort-order=${r.sortOrder}"></span>
+                                <button type="button" class="btn-action btn-action-primary btn-modal-edit"
+                                        data-open-modal="modal-edit-rule-item">
+                                    <span class="btn-action-icon" aria-hidden="true">✎</span>
+                                    编辑
+                                </button>
+                                <form th:action="@{/admin/content/{id}/delete(id=${r.id})}" method="post"
+                                      onsubmit="return confirm('确定删除该规则条目？');">
+                                    <input type="hidden" name="category" value="rules"/>
+                                    <button type="submit" class="btn-action btn-action-danger">
+                                        <span class="btn-action-icon" aria-hidden="true">✕</span>
+                                        删除
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="empty-state" th:if="${ruleItems == null or ruleItems.isEmpty()}">暂无规则条目</p>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div class="admin-modal" id="modal-create-rule-header" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>新增规则区块</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/content}" method="post" data-modal-create="true">
+            <input type="hidden" name="category" value="rules_header"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>区块名称</label>
+                        <input class="form-input" type="text" name="sectionTitle" required placeholder="如：预约相关"/>
+                    </div>
+                    <div class="form-group">
+                        <label>区块样式</label>
+                        <select class="form-input" name="styleKey" required>
+                            <option value="blue">蓝色</option>
+                            <option value="orange">橙色</option>
+                            <option value="red">红色</option>
+                            <option value="green">绿色</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder" value="0"/>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建区块</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-rule-header" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog">
+        <div class="admin-modal-header">
+            <h3>编辑规则区块</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <input type="hidden" name="category" value="rules_header"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>区块名称</label>
+                        <input class="form-input" type="text" name="sectionTitle" required/>
+                    </div>
+                    <div class="form-group">
+                        <label>区块样式</label>
+                        <select class="form-input" name="styleKey" required>
+                            <option value="blue">蓝色</option>
+                            <option value="orange">橙色</option>
+                            <option value="red">红色</option>
+                            <option value="green">绿色</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder"/>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-create-rule-item" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>新增规则条目</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form th:action="@{/admin/content}" method="post" data-modal-create="true">
+            <input type="hidden" name="category" value="rules"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>所属区块</label>
+                        <select class="form-input" name="sectionTitle" required>
+                            <option value="" disabled selected>请选择已有区块</option>
+                            <option th:each="section : ${ruleSections}" th:value="${section}" th:text="${section}">区块</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder" value="0"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>规则正文</label>
+                        <textarea class="form-input form-textarea" name="body" required rows="4" placeholder="填写单条规则，如：每人每天最多预约 3 个时段"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">创建条目</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="admin-modal" id="modal-edit-rule-item" aria-hidden="true" role="dialog">
+    <div class="admin-modal-backdrop" data-close-modal="true"></div>
+    <div class="admin-modal-dialog modal-lg">
+        <div class="admin-modal-header">
+            <h3>编辑规则条目</h3>
+            <button type="button" class="admin-modal-close" data-close-modal="true" aria-label="关闭">&times;</button>
+        </div>
+        <form method="post" action="">
+            <input type="hidden" name="category" value="rules"/>
+            <div class="admin-modal-body">
+                <div class="form-grid">
+                    <div class="form-group form-span-2">
+                        <label>所属区块</label>
+                        <select class="form-input" name="sectionTitle" required>
+                            <option th:each="section : ${ruleSections}" th:value="${section}" th:text="${section}">区块</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>排序</label>
+                        <input class="form-input" type="number" name="sortOrder"/>
+                    </div>
+                    <div class="form-group form-span-2">
+                        <label>规则正文</label>
+                        <textarea class="form-input form-textarea" name="body" required rows="4"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-modal-footer">
+                <button type="button" class="btn-ghost" data-close-modal="true">取消</button>
+                <button type="submit" class="btn-secondary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<th:block th:replace="~{admin/fragments :: scripts}"></th:block>
+</body>
+</html>
